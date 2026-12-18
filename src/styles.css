@@ -69,7 +69,7 @@ h6 {
 body {
   height: 100vh;
   padding: 24px;
-  background-color: #8c6d50;
+  background-color: #252525;
 }
 
 .placement {
@@ -78,12 +78,6 @@ body {
   gap: 16px;
   justify-content: center;
   align-items: center;
-}
-
-.placement__ships {
-  border: 1px solid black;
-  width: 240px;
-  height: 100%;
 }
 
 .board {
@@ -100,40 +94,40 @@ body {
 }
 
 .board__square {
-  background-color: #8c6d50;
-  border: 1px solid #1a1813;
+  background-color: #546fc7;
+  border: 1px solid #050505;
   border-radius: 2px;
   height: 50px;
   width: 50px;
 }
 
 .ship {
-  background-color: #1a1813;
+  background-color: #303030;
 }
 
 .player {
-  background-color: #ad9674;
+  background-color: #42484f;
   border-radius: 4px;
   padding: 16px;
 }
 
 .board__square:hover {
-  background-color: #ad9674;
+  background-color: #888888;
   cursor: crosshair;
 }
 
 .board__square--miss {
-  background-color: #e4dab9;
+  background-color: #888888;
 }
 
 .board__square--miss:hover {
-  background-color: #e4dab9;
+  background-color: #888888;
 }
 
 .board__square--hit {
-  background-color: #582119;
+  background-color: #e63946;
 }
 
 .board__square--hit:hover {
-  background-color: #582119;
+  background-color: #e63946;
 }

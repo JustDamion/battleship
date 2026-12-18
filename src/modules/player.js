@@ -3,6 +3,10 @@ import GameBoard from "./gameboard.js";
 export default class Player {
   gameboard = new GameBoard();
 
+  constructor(name) {
+    this.name = name;
+  }
+
   randomAttack(targetPlayer) {
     let randomRow = Math.floor(Math.random() * 10);
     let randomCol = Math.floor(Math.random() * 10);

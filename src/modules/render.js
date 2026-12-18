@@ -23,38 +23,59 @@ function renderBoard(gameboard, container, hideShips = false) {
   });
 }
 
-function renderPlayerOneBoard(gameboard) {
-  const container = document.getElementById("player-one-board");
-  const playerOne = document.getElementById("player-one");
-  const playerOneTitle =
-    document.getElementById("player-one-title") || document.createElement("h1");
-  playerOneTitle.textContent = "Player 1";
-  playerOneTitle.setAttribute("class", "player-one__title");
-  playerOneTitle.setAttribute("id", "player-one-title");
-  playerOne.appendChild(playerOneTitle);
+function renderPlayer(gameboard, playerName, isBot) {
+  const gameDiv = document.getElementById("game");
+  const playerDiv = document.getElementById(`${playerName}-div`) || document.createElement("div");
+  playerDiv.setAttribute("id", `${playerName}-div`);
+  playerDiv.setAttribute("class", "player");
 
-  container.textContent = "";
-  renderBoard(gameboard, container);
-}
+  const player = document.getElementById(playerName) || document.createElement("div");
+  player.setAttribute("id", playerName);
 
-function renderPlayerTwoBoard(gameboard) {
-  const container = document.getElementById("player-two-board");
-  const playerTwo = document.getElementById("player-two");
-  const playerTwoTitle =
-    document.getElementById("player-two-title") || document.createElement("h1");
-  playerTwoTitle.textContent = "Player 2";
-  playerTwoTitle.setAttribute("class", "player-two__title");
-  playerTwoTitle.setAttribute("id", "player-two-title");
-  playerTwo.appendChild(playerTwoTitle);
+  const playerTitle =
+    document.getElementById(`${playerName}-title`) || document.createElement("h1");
+  playerTitle.textContent = isBot ? "Enemy Waters" : "Friendly Waters";
+  playerTitle.setAttribute("id", `${playerName}-title`);
+  playerTitle.setAttribute("class", "player__title");
 
-  container.textContent = "";
-  renderBoard(gameboard, container, true);
+  const playerBoard =
+    document.getElementById(`${playerName}-board`) || document.createElement("div");
+  playerBoard.setAttribute("class", "board");
+  playerBoard.setAttribute("id", `${playerName}-board`);
+
+  player.appendChild(playerTitle);
+  player.appendChild(playerBoard);
+  playerDiv.appendChild(player);
+  gameDiv.appendChild(playerDiv);
+
+  playerBoard.textContent = "";
+  renderBoard(gameboard, playerBoard, isBot);
 }
 
 function renderPlacement(gameboard) {
-  const board = document.getElementById("placement-board");
-  board.textContent = "";
+  const section = document.getElementById("placement");
+  section.textContent = "";
+  const placement = document.createElement("div");
+  placement.setAttribute("class", "placement");
+  const board = document.createElement("div");
+  board.setAttribute("class", "placement__board board");
+
+  placement.appendChild(board);
+  section.appendChild(placement);
   renderBoard(gameboard, board, false);
 }
 
-export { renderPlayerOneBoard, renderPlayerTwoBoard, renderPlacement };
+function hidePlacement() {
+  const section = document.getElementById("placement");
+  section.textContent = "";
+}
+
+function hideButtons() {
+  const placeButton = document.getElementById("place-button");
+  const playButton = document.getElementById("play-button");
+
+  placeButton.style.display = "none";
+  playButton.style.display = "none";
+}
+
+export { renderPlayer, renderPlacement, hidePlacement, hideButtons };

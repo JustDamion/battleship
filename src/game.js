@@ -1,10 +1,13 @@
-import { renderPlacement, renderPlayerOneBoard, renderPlayerTwoBoard } from "./modules/render.js";
+import { hideButtons, hidePlacement, renderPlacement, renderPlayer } from "./modules/render.js";
 import Player from "./modules/player.js";
 import Ship from "./modules/ship.js";
 
+const PLAYER_ONE_NAME = "playerOne";
+const PLAYER_TWO_NAME = "playerTwo";
+
 export default class Game {
-  playerOne = new Player();
-  playerTwo = new Player();
+  playerOne = new Player(PLAYER_ONE_NAME);
+  playerTwo = new Player(PLAYER_TWO_NAME);
   activePlayer = this.playerOne;
 
   get opponent() {
@@ -55,8 +58,8 @@ export default class Game {
 
       this.switchPlayer();
 
-      renderPlayerOneBoard(this.playerOne.gameboard);
-      renderPlayerTwoBoard(this.playerTwo.gameboard);
+      renderPlayer(this.playerOne.gameboard, PLAYER_ONE_NAME, false);
+      renderPlayer(this.playerTwo.gameboard, PLAYER_TWO_NAME, true);
     }
   }
 
@@ -73,36 +76,38 @@ export default class Game {
 
     renderPlacement(this.playerOne.gameboard);
 
-    const playerOneBoardElement = document.getElementById("player-one-board");
-    const playerTwoBoardElement = document.getElementById("player-two-board");
     const placeButton = document.getElementById("place-button");
 
     let shipCount = 0;
 
     placeButton.addEventListener("click", () => {
-      if (shipCount < SHIPS.length) {
+      while (shipCount < SHIPS.length) {
         this.placeShipRandomly(this.playerOne, new Ship(SHIPS[shipCount]));
         renderPlacement(this.playerOne.gameboard);
+        shipCount++;
       }
-
-      shipCount++;
     });
 
     const playButton = document.getElementById("play-button");
 
     playButton.addEventListener("click", () => {
-      renderPlayerOneBoard(this.playerOne.gameboard);
-      renderPlayerTwoBoard(this.playerTwo.gameboard);
-    });
+      renderPlayer(this.playerOne.gameboard, PLAYER_ONE_NAME, false);
+      renderPlayer(this.playerTwo.gameboard, PLAYER_TWO_NAME, true);
+      hidePlacement();
+      hideButtons();
 
-    playerOneBoardElement.addEventListener("click", (event) => {
-      if (this.activePlayer !== this.playerTwo) return;
-      this.handleCellClick(event);
-    });
+      const playerOneBoardElement = document.getElementById(`${PLAYER_ONE_NAME}-board`);
+      const playerTwoBoardElement = document.getElementById(`${PLAYER_TWO_NAME}-board`);
 
-    playerTwoBoardElement.addEventListener("click", (event) => {
-      if (this.activePlayer !== this.playerOne) return;
-      this.handleCellClick(event);
+      playerOneBoardElement.addEventListener("click", (event) => {
+        if (this.activePlayer !== this.playerTwo) return;
+        this.handleCellClick(event);
+      });
+
+      playerTwoBoardElement.addEventListener("click", (event) => {
+        if (this.activePlayer !== this.playerOne) return;
+        this.handleCellClick(event);
+      });
     });
   }
 }
