@@ -17,37 +17,37 @@ describe("placeShip", () => {
     it("places a ship vertically pointing up", () => {
       board.placeShip(smallShip, [2, 1], "up");
 
-      expect(board.isShip([2, 1])).toBe(true);
-      expect(board.isShip([1, 1])).toBe(true);
-      expect(board.isShip([0, 1])).toBe(false);
+      expect(board.getCellState([2, 1])).toBe("ship");
+      expect(board.getCellState([1, 1])).toBe("ship");
+      expect(board.getCellState([0, 1])).toBe("empty");
     });
 
     it("places a ship vertically pointing down", () => {
       board.placeShip(mediumShip, [3, 1], "down");
 
-      expect(board.isShip([2, 1])).toBe(false);
-      expect(board.isShip([3, 1])).toBe(true);
-      expect(board.isShip([4, 1])).toBe(true);
-      expect(board.isShip([5, 1])).toBe(true);
-      expect(board.isShip([6, 1])).toBe(false);
+      expect(board.getCellState([2, 1])).toBe("empty");
+      expect(board.getCellState([3, 1])).toBe("ship");
+      expect(board.getCellState([4, 1])).toBe("ship");
+      expect(board.getCellState([5, 1])).toBe("ship");
+      expect(board.getCellState([6, 1])).toBe("empty");
     });
 
     it("places a ship horizontally pointing right", () => {
       board.placeShip(smallShip, [0, 0], "right");
 
-      expect(board.isShip([0, 0])).toBe(true);
-      expect(board.isShip([0, 1])).toBe(true);
-      expect(board.isShip([0, 2])).toBe(false);
+      expect(board.getCellState([0, 0])).toBe("ship");
+      expect(board.getCellState([0, 1])).toBe("ship");
+      expect(board.getCellState([0, 2])).toBe("empty");
     });
 
     it("places a ship horizontally pointing left", () => {
       board.placeShip(mediumShip, [5, 3], "left");
 
-      expect(board.isShip([5, 0])).toBe(false);
-      expect(board.isShip([5, 1])).toBe(true);
-      expect(board.isShip([5, 2])).toBe(true);
-      expect(board.isShip([5, 3])).toBe(true);
-      expect(board.isShip([5, 4])).toBe(false);
+      expect(board.getCellState([5, 0])).toBe("empty");
+      expect(board.getCellState([5, 1])).toBe("ship");
+      expect(board.getCellState([5, 2])).toBe("ship");
+      expect(board.getCellState([5, 3])).toBe("ship");
+      expect(board.getCellState([5, 4])).toBe("empty");
     });
   });
 
@@ -55,27 +55,27 @@ describe("placeShip", () => {
     it("returns false when the ship overlaps another ship", () => {
       board.placeShip(mediumShip, [0, 2], "down");
       expect(board.placeShip(mediumShip, [1, 1], "right")).toBe(false);
-      expect(board.isShip([1, 1])).toBe(false);
+      expect(board.getCellState([1, 1])).toBe("empty");
     });
 
     it("returns false when the start row is larger than max board size", () => {
       expect(board.placeShip(mediumShip, [10, 0], "right")).toBe(false);
-      expect(board.isShip([9, 0])).toBe(false);
+      expect(board.getCellState([9, 0])).toBe("empty");
     });
 
     it("returns false when the start row is negative", () => {
       expect(board.placeShip(mediumShip, [-1, 0], "left")).toBe(false);
-      expect(board.isShip([1, 0])).toBe(false);
+      expect(board.getCellState([1, 0])).toBe("empty");
     });
 
     it("returns false when the start col is larger than max board size", () => {
       expect(board.placeShip(mediumShip, [0, 10], "up")).toBe(false);
-      expect(board.isShip([0, 9])).toBe(false);
+      expect(board.getCellState([0, 9])).toBe("empty");
     });
 
     it("returns false when the start col is negative", () => {
       expect(board.placeShip(mediumShip, [0, -1], "down")).toBe(false);
-      expect(board.isShip([0, 1])).toBe(false);
+      expect(board.getCellState([0, 1])).toBe("empty");
     });
   });
 });
