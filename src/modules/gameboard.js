@@ -20,7 +20,7 @@ export default class GameBoard {
     return row >= 0 && row < BOARD_SIZE && col >= 0 && col < BOARD_SIZE;
   }
 
-  isSquareAlreadyAttacked([row, col]) {
+  isAttacked([row, col]) {
     return this.getCellState([row, col]) === "hit" || this.getCellState([row, col]) === "miss";
   }
 
@@ -28,7 +28,7 @@ export default class GameBoard {
     const cells = [];
     for (let row = 0; row < BOARD_SIZE; row++) {
       for (let col = 0; col < BOARD_SIZE; col++) {
-        if (!this.isSquareAlreadyAttacked([row, col])) cells.push([row, col]);
+        if (!this.isAttacked([row, col])) cells.push([row, col]);
       }
     }
 
@@ -68,16 +68,19 @@ export default class GameBoard {
   }
 
   receiveAttack([row, col]) {
-    if (!this.isInBounds([row, col]) || this.isSquareAlreadyAttacked([row, col])) {
+    if (!this.isInBounds([row, col]) || this.isAttacked([row, col])) {
       throw new Error();
     }
 
-    if (this.getCellState([row, col]) === "ship") {
-      this.board[row][col].hit();
-      this.hitAttacks.add(this.key([row, col]));
-    } else {
+    const ship = this.board[row][col];
+    if (!ship) {
       this.missedAttacks.add(this.key([row, col]));
+      return "miss";
     }
+
+    this.board[row][col].hit();
+    this.hitAttacks.add(this.key([row, col]));
+    return ship.isSunk() ? "sunk" : "hit";
   }
 
   isAllSunk() {

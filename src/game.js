@@ -41,7 +41,7 @@ export default class Game {
     const column = Number(event.target.dataset.column);
 
     if (row >= 0 && column >= 0) {
-      if (this.opponent.gameboard.isSquareAlreadyAttacked([row, column])) return;
+      if (this.opponent.gameboard.isAttacked([row, column])) return;
       this.opponent.gameboard.receiveAttack([row, column]);
 
       if (this.isGameOver()) {
