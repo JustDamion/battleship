@@ -1,16 +1,19 @@
 import { hideButtons, hidePlacement, renderPlacement, renderPlayer } from "./modules/render.js";
+import { BOARD_SIZE } from "./modules/gameboard.js";
 import Player from "./modules/player.js";
 import Ship from "./modules/ship.js";
 import { randomAttackCoords } from "./modules/attack.js";
 
-const PLAYER_ONE_NAME = "playerOne";
-const PLAYER_TWO_NAME = "playerTwo";
+const PLAYER_ONE_NAME = "Human";
+const PLAYER_TWO_NAME = "Computer";
 const DIRECTIONS = ["up", "down", "left", "right"];
+const SHIPS = [5, 4, 3, 3, 2];
 
 export default class Game {
   playerOne = new Player(PLAYER_ONE_NAME);
   playerTwo = new Player(PLAYER_TWO_NAME);
   activePlayer = this.playerOne;
+  winner = null;
 
   get opponent() {
     return this.activePlayer === this.playerOne ? this.playerTwo : this.playerOne;
@@ -22,15 +25,15 @@ export default class Game {
 
   placeShipRandomly(player, ship) {
     let direction = DIRECTIONS[Math.floor(Math.random() * DIRECTIONS.length)];
-    let randomRow = Math.floor(Math.random() * 10);
-    let randomCol = Math.floor(Math.random() * 10);
+    let randomRow = Math.floor(Math.random() * BOARD_SIZE);
+    let randomCol = Math.floor(Math.random() * BOARD_SIZE);
     let placed = false;
 
     while (!placed) {
       direction = DIRECTIONS[Math.floor(Math.random() * DIRECTIONS.length)];
 
-      randomRow = Math.floor(Math.random() * 10);
-      randomCol = Math.floor(Math.random() * 10);
+      randomRow = Math.floor(Math.random() * BOARD_SIZE);
+      randomCol = Math.floor(Math.random() * BOARD_SIZE);
 
       placed = player.gameboard.placeShip(ship, [randomRow, randomCol], direction);
     }
@@ -42,10 +45,14 @@ export default class Game {
 
     if (row >= 0 && column >= 0) {
       if (this.opponent.gameboard.isAttacked([row, column])) return;
+      if (this.winner) return;
       this.opponent.gameboard.receiveAttack([row, column]);
 
       if (this.isGameOver()) {
-        alert("game over");
+        this.winner = this.playerOne;
+        alert(`game over ${this.playerOne.name} wins!`);
+        renderPlayer(this.playerOne.gameboard, PLAYER_ONE_NAME, false);
+        renderPlayer(this.playerTwo.gameboard, PLAYER_TWO_NAME, true);
         return;
       }
 
@@ -54,7 +61,10 @@ export default class Game {
       this.opponent.gameboard.receiveAttack(attackCoords);
 
       if (this.isGameOver()) {
-        alert("game over");
+        this.winner = this.playerTwo;
+        alert(`game over ${this.playerTwo.name} wins!`);
+        renderPlayer(this.playerOne.gameboard, PLAYER_ONE_NAME, false);
+        renderPlayer(this.playerTwo.gameboard, PLAYER_TWO_NAME, true);
         return;
       }
 
@@ -70,7 +80,7 @@ export default class Game {
   }
 
   start() {
-    const SHIPS = [5, 4, 3, 3, 2];
+    let shipsPlaced = false;
 
     for (const length of SHIPS) {
       this.placeShipRandomly(this.playerTwo, new Ship(length));
@@ -88,11 +98,13 @@ export default class Game {
         renderPlacement(this.playerOne.gameboard);
         shipCount++;
       }
+      shipsPlaced = true;
     });
 
     const playButton = document.getElementById("play-button");
 
     playButton.addEventListener("click", () => {
+      if (!shipsPlaced) return;
       renderPlayer(this.playerOne.gameboard, PLAYER_ONE_NAME, false);
       renderPlayer(this.playerTwo.gameboard, PLAYER_TWO_NAME, true);
       hidePlacement();

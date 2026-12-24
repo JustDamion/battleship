@@ -1,4 +1,4 @@
-const BOARD_SIZE = 10;
+export const BOARD_SIZE = 10;
 const DIRECTIONS = {
   up: [-1, 0],
   down: [1, 0],
@@ -21,7 +21,8 @@ export default class GameBoard {
   }
 
   isAttacked([row, col]) {
-    return this.getCellState([row, col]) === "hit" || this.getCellState([row, col]) === "miss";
+    const state = this.getCellState([row, col]);
+    return state === "hit" || state === "miss";
   }
 
   getUnattackedCells() {
@@ -49,10 +50,7 @@ export default class GameBoard {
       const placeRow = row + i * DIRECTIONS[direction][0];
       const placeCol = col + i * DIRECTIONS[direction][1];
 
-      if (
-        !this.isInBounds([placeRow, placeCol]) ||
-        this.getCellState([placeRow, placeCol]) === "ship"
-      )
+      if (!this.isInBounds([placeRow, placeCol]) || this.board[placeRow][placeCol] !== null)
         return false;
     }
 
