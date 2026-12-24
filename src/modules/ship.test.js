@@ -7,20 +7,21 @@ beforeEach(() => {
   ship = new Ship(3);
 });
 
+describe("ship creation", () => {
+  it("should error when length is 0", () => {
+    expect(() => new Ship(0)).toThrow(RangeError);
+  });
+
+  it("should error when length is less than 0", () => {
+    expect(() => new Ship(-1)).toThrow(RangeError);
+  });
+});
+
 describe("hit and sink", () => {
-  it("should increase number of hits to 1", () => {
-    ship.hit();
-    expect(ship.hits).toBe(1);
-  });
-
-  it("should increase number of hits to 2", () => {
-    ship.hit();
-    ship.hit();
-    expect(ship.hits).toBe(2);
-  });
-
   it("should not increase number of hits if ship is sunk", () => {
-    ship.hits = 3;
+    ship.hit();
+    ship.hit();
+    ship.hit();
     expect(ship.isSunk()).toBe(true);
     ship.hit();
     expect(ship.hits).toBe(3);

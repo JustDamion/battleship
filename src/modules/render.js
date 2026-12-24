@@ -14,7 +14,7 @@ function renderBoard(gameboard, container, hideShips = false) {
         square.classList.add("board__square--hit");
       }
 
-      if (!hideShips && gameboard.ships.has(`${rowIndex},${columnIndex}`)) {
+      if (!hideShips && gameboard.shipPositions.has(`${rowIndex},${columnIndex}`)) {
         square.classList.add("ship");
       }
 

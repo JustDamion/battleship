@@ -1,9 +1,11 @@
 import { hideButtons, hidePlacement, renderPlacement, renderPlayer } from "./modules/render.js";
 import Player from "./modules/player.js";
 import Ship from "./modules/ship.js";
+import { randomAttackCoords } from "./modules/attack.js";
 
 const PLAYER_ONE_NAME = "playerOne";
 const PLAYER_TWO_NAME = "playerTwo";
+const DIRECTIONS = ["up", "down", "left", "right"];
 
 export default class Game {
   playerOne = new Player(PLAYER_ONE_NAME);
@@ -19,7 +21,6 @@ export default class Game {
   }
 
   placeShipRandomly(player, ship) {
-    const DIRECTIONS = ["up", "down", "left", "right"];
     let direction = DIRECTIONS[Math.floor(Math.random() * DIRECTIONS.length)];
     let randomRow = Math.floor(Math.random() * 10);
     let randomCol = Math.floor(Math.random() * 10);
@@ -49,7 +50,8 @@ export default class Game {
       }
 
       this.switchPlayer();
-      this.activePlayer.randomAttack(this.opponent);
+      const attackCoords = randomAttackCoords(this.opponent.gameboard);
+      this.opponent.gameboard.receiveAttack(attackCoords);
 
       if (this.isGameOver()) {
         alert("game over");
